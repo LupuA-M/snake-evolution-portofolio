@@ -1,0 +1,31 @@
+using SnakeGame.Core;
+
+namespace SnakeGame.Variant.Reverse.Pickup
+{
+    /// <summary>
+    /// Temporary slowdown.
+    /// </summary>
+    public class SlowEffect : IEffect, ITickClockModifier
+    {
+        private readonly TickClock _tickClock;
+        private readonly float _factor;
+
+        public float Factor => _factor;
+
+        public SlowEffect(TickClock tickClock, float factor)
+        {
+            _tickClock = tickClock;
+            _factor = factor;
+        }
+
+        public void Apply()
+        {
+            _tickClock.AddModifier(this);
+        }
+
+        public void Remove()
+        {
+            _tickClock.RemoveModifier(this);
+        }
+    }
+}
